@@ -7,10 +7,10 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="icon" type="image/png" href="veltrix-icon.png">
-<link rel="shortcut icon" href="veltrix-icon.png">
-<link rel="apple-touch-icon" href="veltrix-icon.png">
-<meta property="og:image" content="veltrix-logo.png">
+<link rel="icon" type="image/jpeg" href="main_logo.jpg">
+<link rel="shortcut icon" href="main_logo.jpg">
+<link rel="apple-touch-icon" href="main_logo.jpg">
+<meta property="og:image" content="main_logo.jpg">
 <title>VELTRIX-TOPUP</title>
 <script>
 // =======================================================
@@ -1422,6 +1422,28 @@ setInterval(fetchFreshAccountConfig, 15000);
     toast('অর্ডার সাবমিট হচ্ছে... ('+sel.name+', '+sel.price+' টাকা, '+sel.pay+')');
   });
   upd();
+})();
+</script>
+<script>
+(function(){
+  var files=["Banner_1.jpg","Banner_2.jpg","Banner_3.jpg","FF_LIKES.jpg","INDONESIA_SERVER.jpg","LEVEL_UP_PASS.jpg","Notification.jpg","UID_TOPUP__BD_.jpg","WEEKLYMONTHLY.jpg","WEEKLY_LITE.jpg","andmoney.jpg","main_logo.jpg","wallet.jpg"];
+  function key(n){return n.split('?')[0].split('/').pop().replace(/\.[a-z0-9]+$/i,'').replace(/[^a-z0-9]/gi,'').toLowerCase();}
+  var map={};
+  files.forEach(function(f){map[key(f)]=f;});
+  function fix(img){
+    var src=img.getAttribute('src')||'';
+    if(!src||/^(https?:|data:|blob:)/i.test(src)) return;
+    var name=src.split('?')[0].split('/').pop();
+    try{name=decodeURIComponent(name);}catch(e){}
+    var f=map[key(name)];
+    if(f&&name!==f){img.src=f;}
+  }
+  function run(){document.querySelectorAll('img').forEach(fix);}
+  document.addEventListener('error',function(e){
+    if(e.target&&e.target.tagName==='IMG')fix(e.target);
+  },true);
+  run();
+  window.addEventListener('load',run);
 })();
 </script>
 </body>
