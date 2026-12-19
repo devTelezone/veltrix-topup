@@ -1446,5 +1446,23 @@ setInterval(fetchFreshAccountConfig, 15000);
   window.addEventListener('load',run);
 })();
 </script>
+<script>
+(function(){
+  function setImg(sel, src){
+    document.querySelectorAll(sel).forEach(function(i){
+      i.style.display='';
+      if(i.getAttribute('src')!==src) i.src=src;
+    });
+  }
+  function go(){
+    setImg('img[data-site-logo], .logo img','main_logo.jpg');
+    setImg('.po[data-pay="Wallet Pay"] img','wallet.jpg');
+  }
+  go();
+  window.addEventListener('load',go);
+  setTimeout(go,500);
+  setTimeout(go,1500);
+})();
+</script>
 </body>
 </html>
