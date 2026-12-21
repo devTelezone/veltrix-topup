@@ -1,0 +1,8 @@
+worker.js
+package.json
+package-lock.json
+wrangler.jsonc
+.assetsignore
+README.md
+index-old.html
+node_modules
