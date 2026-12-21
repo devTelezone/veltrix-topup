@@ -8,7 +8,7 @@ var telegram_group_link = "";     // Telegram গ্রুপ
 var youtube_channel_link = "";    // YouTube চ্যানেল
 
 // ====== Team VELTRIX ডেভেলপার পেজের লিংক (developer.html) ======
-var dev_telegram_user_link = "";    // সরাসরি ইউজারনেম, যেমন: "https://t.me/yourusername"
+var dev_telegram_user_link = "";    // সরাসরি ইউজারনেম, যেমন: "https://t.me/TeamVELTRIX_HOST"
 var dev_telegram_group_link = "";   // Telegram গ্রুপ
 var dev_telegram_channel_link = ""; // Telegram চ্যানেল
 var dev_youtube_link = "";          // YouTube চ্যানেল
