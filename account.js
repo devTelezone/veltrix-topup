@@ -3,8 +3,8 @@ var website_name = "Veltrix Top Up";
 
 // ====== মূল সাইটের লিংক (Telegram বাটন, Support, Contact সব জায়গায় বসবে) ======
 // লিংক বসান "" এর ভেতরে, https:// সহ। যেমন: "https://t.me/yourchannel"
-var telegram_channel_link = "";   // Telegram সাপোর্ট/HelpLine
-var telegram_group_link = "";     // Telegram গ্রুপ
+var telegram_channel_link = "https://t.me/VELTRIX_HOST_Channel";   // Telegram সাপোর্ট/HelpLine
+var telegram_group_link = "https://t.me/VELTRIX_HOST_PRIVATE";     // Telegram গ্রুপ
 var youtube_channel_link = "";    // YouTube চ্যানেল
 
 // ====== Team VELTRIX ডেভেলপার পেজের লিংক (developer.html) ======
