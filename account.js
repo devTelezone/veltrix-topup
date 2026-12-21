@@ -1,21 +1,10 @@
-// =======================================================
-// WEBSITE NAME (NICKNAME)
-// =======================================================
-var website_name = "VELTRIX-TOPUP";
+// Veltrix Top Up - site settings (এই ফাইল এডিট করলেই সাইটে লাইভ আপডেট হবে)
+var website_name = "Veltrix Top Up";
 
-// =======================================================
-// TELEGRAM CHANNEL LINK
-// =======================================================
-var telegram_channel_link = "https://t.me/TeamVELTRIX_HOST";
+// নিচের লিংকগুলো আপনার নিজের লিংক দিয়ে বদলান (https:// সহ)
+var telegram_channel_link = "";
+var telegram_group_link = "";
+var youtube_channel_link = "";
 
-// =======================================================
-// TELEGRAM GROUP LINK
-// =======================================================
-var telegram_group_link = "https://t.me/TeamVELTRIX_HOST";
-
-// =======================================================
-// NOTIFICATION TEXT
-// =======================================================
-var notification_text = `সবথেকে কম দামে টপ করার জন্য সেরা ওয়েবসাইট
-১০০% বিশ্বস্ত ও দ্রুত ডেলিভারিতে
-অর্ডার করুন নিশ্চিন্তে ♥️`;
+// নোটিফিকেশন পপআপের লেখা (নতুন লাইনের জন্য \n ব্যবহার করুন)
+var notification_text = "Veltrix Top Up-এ স্বাগতম!\nদাম কম, মান সেরা।";
