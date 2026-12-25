@@ -8,7 +8,7 @@
 //   FFX_G      = GitHub token (Contents: Read+Write)  (Secret)
 //   FFX_REPO   = username/repo
 //   FFX_BRANCH = branch for data (default: ffx-data)
-// (the old names FFX-PASS / FFX-G / FFX-REPO / FFX-BRANCH also work)
+// Also accepted: GITHUB_TOKEN, GITHUB_REPO, GITHUB_BRANCH, PASS_ADMIN
 // =============================================================
 'use strict';
 
@@ -33,11 +33,14 @@ const storage = { mode: 'none', ok: false, error: null, repo: '', branch: 'ffx-d
 
 function setup(env, ctx) {
   ENV = env; CTX = ctx;
-  const g = function (a, b) { return String(env[a] || env[b] || '').trim(); };
-  GH_TOKEN = g('FFX-G', 'FFX_G');
-  GH_REPO = g('FFX-REPO', 'FFX_REPO');
-  GH_BRANCH = g('FFX-BRANCH', 'FFX_BRANCH') || 'ffx-data';
-  ADMIN_PASSWORD = String(env['FFX-PASS'] || env.FFX_PASS || '');
+  const g = function () {
+    for (let i = 0; i < arguments.length; i++) { const v = env[arguments[i]]; if (v) return String(v).trim(); }
+    return '';
+  };
+  GH_TOKEN = g('FFX-G', 'FFX_G', 'GITHUB_TOKEN');
+  GH_REPO = g('FFX-REPO', 'FFX_REPO', 'GITHUB_REPO');
+  GH_BRANCH = g('FFX-BRANCH', 'FFX_BRANCH', 'GITHUB_BRANCH') || 'ffx-data';
+  ADMIN_PASSWORD = String(env['FFX-PASS'] || env.FFX_PASS || env.PASS_ADMIN || env.ADMIN_PASSWORD || '');
   USE_GH = !!GH_TOKEN;
   storage.mode = USE_GH ? 'github' : 'none';
   storage.repo = GH_REPO;
