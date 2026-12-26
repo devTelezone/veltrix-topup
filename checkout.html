@@ -1,0 +1,43 @@
+<style>
+main .pv-box .btn.login,main .pv-box .hint.warnx{display:none!important}
+#vx-bar{position:fixed;left:16px;right:16px;bottom:100px;z-index:60;padding:15px;border:0;border-radius:14px;background:#1d4ed8;color:#fff;font:700 16px inherit}
+#vx{position:fixed;inset:0;z-index:999;background:#0008;display:flex;align-items:flex-end}
+#vx[hidden],#vx-bar[hidden]{display:none}
+#vx form{background:#fff;color:#111;width:100%;max-width:480px;margin:auto auto 0;padding:18px;border-radius:18px 18px 0 0;display:grid;gap:10px;max-height:90vh;overflow:auto}
+#vx input,#vx select,#vx button{font:16px inherit;padding:12px;border:1px solid #cbd5e1;border-radius:10px;width:100%;box-sizing:border-box}
+#vx #vx-i{background:#e2136e;color:#fff;font-weight:700}
+#vx [hidden]{display:none}
+#vx button[type=submit]{background:#1d4ed8;color:#fff;font-weight:700}
+</style>
+<button id="vx-bar" hidden></button>
+<div id="vx" hidden><form>
+<b id="vx-t"></b><div id="vx-p"></div>
+<input name="uid" inputmode="numeric" placeholder="গেম UID" required>
+<button type="button" id="vx-i" hidden>⚡ Instant Pay</button>
+<select name="method"></select>
+<input name="phone" inputmode="numeric" placeholder="যে নম্বর থেকে টাকা পাঠিয়েছেন" required>
+<input name="trx" placeholder="Transaction ID" required>
+<button type="submit">অর্ডার জমা দিন</button><button type="button" id="vx-x">বন্ধ করুন</button>
+</form></div>
+<script>
+(function(){
+var P=window.__PAY,$=function(i){return document.getElementById(i)},sel=null,box=$('vx'),f=box.querySelector('form'),bar=$('vx-bar');
+[['bkash','bKash'],['nagad','Nagad'],['rocket','Rocket'],['upay','Upay']].forEach(function(m){if(P[m[0]])f.method.add(new Option(m[1],m[0]))});
+var manual=f.method.options.length>0;
+if(!manual)['method','phone','trx'].forEach(function(n){f[n].hidden=true;f[n].required=false});
+if(!manual)f.querySelector('[type=submit]').hidden=true;
+if(P.gateway){$('vx-i').hidden=false;$('vx-i').onclick=function(){var b=this;if(!f.uid.reportValidity())return;b.disabled=true;
+ fetch('/api/pay/start',{method:'POST',body:JSON.stringify({view:sel.view,name:sel.name,uid:f.uid.value})}).then(function(r){return r.json()}).then(function(j){if(j.url)location.href=j.url;else{alert(j.error);b.disabled=false}}).catch(function(){alert('আবার চেষ্টা করুন');b.disabled=false})}}
+function info(){if(!manual){$('vx-p').textContent='৳'+sel.price;return}$('vx-p').textContent=f.method.options[f.method.selectedIndex].text+' Send Money করুন: '+P[f.method.value]+' (৳'+sel.price+')'}
+document.addEventListener('click',function(e){var b=e.target.closest('.pk');if(!b)return;
+ var m=b.closest('[data-view],main');sel={view:m.dataset.view||m.id,name:b.dataset.name,price:b.dataset.price};
+ bar.textContent='অর্ডার করুন: ৳'+sel.price;bar.hidden=false});
+window.addEventListener('hashchange',function(){bar.hidden=true;box.hidden=true});
+bar.onclick=function(){$('vx-t').textContent=sel.name;info();var i=document.querySelector('main#'+sel.view+' input');if(i&&i.value)f.uid.value=i.value;box.hidden=false};
+f.method.onchange=info;$('vx-x').onclick=function(){box.hidden=true};
+f.onsubmit=function(e){e.preventDefault();var b=f.querySelector('[type=submit]');b.disabled=true;
+ fetch('/api/order',{method:'POST',body:JSON.stringify({view:sel.view,name:sel.name,uid:f.uid.value,method:f.method.value,phone:f.phone.value,trx:f.trx.value})})
+ .then(function(r){return r.json()}).then(function(j){if(j.error)return alert(j.error);alert('অর্ডার জমা হয়েছে। অর্ডার নম্বর: '+j.no);f.reset();box.hidden=true;bar.hidden=true})
+ .catch(function(){alert('জমা হয়নি, আবার চেষ্টা করুন')}).finally(function(){b.disabled=false})};
+})();
+</script>

@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VELTRIX Orders</title>
+<style>body{margin:0;padding:14px;font-family:system-ui,sans-serif;background:#f1f5ff;color:#0f172a;max-width:640px;margin:auto}.c{background:#fff;border-radius:14px;padding:14px;margin:10px 0;overflow-wrap:anywhere}input,button{font:inherit;padding:10px;border-radius:9px;border:1px solid #cbd5e1;margin:4px 4px 0 0}button{background:#1d4ed8;color:#fff;border:0}.no{background:#b91c1c}[hidden]{display:none}</style></head><body>
+<h2>VELTRIX অর্ডার</h2>
+<form id="lg" class="c"><input type="password" id="pw" placeholder="অ্যাডমিন পাসওয়ার্ড" required><button>Log in</button></form>
+<div id="app" hidden>
+<div class="c" id="sum"></div>
+<form class="c" id="pay"><b>পেমেন্ট নম্বর (ফাঁকা রাখলে অর্ডার বন্ধ)</b><br><input id="bkash" placeholder="bKash নম্বর"><input id="nagad" placeholder="Nagad নম্বর"><button>Save</button></form>
+<button id="rf">Refresh</button> <a href="/admin">দাম ও ব্যানার</a>
+<div id="list"></div></div>
+<script>
+var $=function(i){return document.getElementById(i)},K='veltrix_admin_token',tok='';
+try{tok=JSON.parse(localStorage.getItem(K)).t}catch(e){}
+function api(p,b){return fetch('/api/'+p,{method:b?'POST':'GET',headers:{Authorization:'Bearer '+tok},body:b&&JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok){if(r.status===401){$('lg').hidden=false;$('app').hidden=true}throw new Error(j.error)}return j})})}
+function el(t,x,p){var e=document.createElement(t);e.textContent=x;p.appendChild(e);return e}
+function fail(e){alert(e.message)}
+function load(){api('admin/orders').then(function(j){$('lg').hidden=true;$('app').hidden=false;$('bkash').value=j.pay.bkash||'';$('nagad').value=j.pay.nagad||'';
+ var today=new Date().toDateString(),n=0,s=0,L=$('list');L.textContent='';
+ j.orders.forEach(function(o){if(o.status==='pending')n++;if(o.status==='completed'&&new Date(o.at).toDateString()===today)s+=o.price;
+  var d=el('div','',L);d.className='c';el('b',o.no+' • ৳'+o.price+' • '+o.status,d);
+  [o.product+': '+o.name,'UID: '+o.uid,o.method+' '+o.phone+' • TrxID: '+o.trx,new Date(o.at).toLocaleString()].forEach(function(t){el('div',t,d)});
+  if(o.status==='pending')[['completed','Complete'],['cancelled','Cancel']].forEach(function(a){var b=el('button',a[1],d);if(a[0]==='cancelled')b.className='no';b.onclick=function(){if(confirm(a[1]+'?')){b.disabled=true;api('admin/order',{id:o.id,status:a[0]}).then(function(){o.status=a[0];d.firstChild.textContent=o.no+' • ৳'+o.price+' • '+o.status;d.querySelectorAll('button').forEach(function(x){x.remove()})}).catch(fail)}}})});
+ $('sum').textContent='পেন্ডিং: '+n+' • আজকের বিক্রি: ৳'+s}).catch(function(e){if(tok)fail(e)})}
+$('lg').onsubmit=function(e){e.preventDefault();api('admin/login',{password:$('pw').value}).then(function(j){tok=j.token;localStorage.setItem(K,JSON.stringify({t:j.token,e:j.expires}));load()}).catch(fail)};
+$('pay').onsubmit=function(e){e.preventDefault();api('admin/pay',{bkash:$('bkash').value,nagad:$('nagad').value}).then(function(){alert('Saved')}).catch(fail)};
+$('rf').onclick=load;if(tok)load();
+</script></body></html>
